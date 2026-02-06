@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://daqbsq06hvcnu"]
+
+[ext_resource type="Script" uid="uid://by3vbcdnu05bk" path="res://Scenes/Target/target.gd" id="1_jd5eg"]
+[ext_resource type="Texture2D" uid="uid://2wafi7w7jhv7" path="res://Assets/Complete_UI_Essential_Pack_Free/01_Flat_Theme/Sprites/UI_Flat_ToggleOn01a.png" id="1_tbd3m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jd5eg"]
+
+[node name="Target" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_jd5eg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_tbd3m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jd5eg")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

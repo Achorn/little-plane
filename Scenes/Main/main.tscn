@@ -1,0 +1,125 @@
+[gd_scene load_steps=7 format=3 uid="uid://2uffxlfhfb6e"]
+
+[ext_resource type="PackedScene" uid="uid://ctfs76okpv3s0" path="res://Scenes/ParalaxBackground/paralax_background.tscn" id="1_1r6ip"]
+[ext_resource type="Script" uid="uid://ddevhsmu8mn2n" path="res://Scenes/Main/main.gd" id="1_lixft"]
+[ext_resource type="Texture2D" uid="uid://cw6ih8jenrsef" path="res://Assets/Complete_UI_Essential_Pack_Free/01_Flat_Theme/Sprites/UI_Flat_FrameSlot02a.png" id="3_5yls4"]
+[ext_resource type="Texture2D" uid="uid://cgyr8o7ihp7kf" path="res://Assets/Complete_UI_Essential_Pack_Free/01_Flat_Theme/Sprites/UI_Flat_FrameSlot02b.png" id="4_p6jpk"]
+[ext_resource type="Texture2D" uid="uid://7srueyifmwfg" path="res://Assets/Complete_UI_Essential_Pack_Free/01_Flat_Theme/Sprites/UI_Flat_Frame02a.png" id="5_p6jpk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1r6ip"]
+font_size = 36
+outline_size = 10
+outline_color = Color(0.007843138, 0.39215687, 0.5764706, 1)
+shadow_size = 3
+shadow_color = Color(0.007843138, 0.39215687, 0.5764706, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_lixft")
+
+[node name="ParalaxBackground" parent="." instance=ExtResource("1_1r6ip")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(288, 162)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Title" type="Label" parent="UI/Control/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "My Little Plane"
+label_settings = SubResource("LabelSettings_1r6ip")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Control/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PlayButton" type="TextureButton" parent="UI/Control/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(127, 33)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("3_5yls4")
+texture_pressed = ExtResource("4_p6jpk")
+texture_hover = ExtResource("4_p6jpk")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/Control/MarginContainer/VBoxContainer/PlayButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_p6jpk")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/Control/MarginContainer/VBoxContainer/PlayButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="TextureButton" parent="UI/Control/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(127, 33)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("3_5yls4")
+texture_pressed = ExtResource("4_p6jpk")
+texture_hover = ExtResource("4_p6jpk")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/Control/MarginContainer/VBoxContainer/ExitButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_p6jpk")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/Control/MarginContainer/VBoxContainer/ExitButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Exit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

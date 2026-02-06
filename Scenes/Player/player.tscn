@@ -1,0 +1,114 @@
+[gd_scene load_steps=16 format=3 uid="uid://d14ih7gmpverl"]
+
+[ext_resource type="Texture2D" uid="uid://br0pun4mbquxg" path="res://Assets/plane game starter pack/seperate frames/plane_turn_left/016.png" id="1_a3d8c"]
+[ext_resource type="Script" uid="uid://b8hy0jpd72jrk" path="res://Scenes/Player/player.gd" id="1_xpcdj"]
+[ext_resource type="Texture2D" uid="uid://1wuycyv0ajo4" path="res://Assets/plane game starter pack/seperate frames/plane_turn_left/017.png" id="2_xpcdj"]
+[ext_resource type="Texture2D" uid="uid://bfqskex25t67m" path="res://Assets/plane game starter pack/seperate frames/plane_turn_left/010.png" id="4_0u5uq"]
+[ext_resource type="Texture2D" uid="uid://c5hrvgaloide5" path="res://Assets/plane game starter pack/seperate frames/plane_turn_left/011.png" id="5_jlvik"]
+[ext_resource type="Texture2D" uid="uid://bbnuwk2d612v" path="res://Assets/plane game starter pack/seperate frames/plane_turn_right/010.png" id="6_gk6dx"]
+[ext_resource type="Texture2D" uid="uid://b18e2a82rv0g" path="res://Assets/plane game starter pack/seperate frames/plane_turn_right/011.png" id="7_jhyir"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtuoh"]
+atlas = ExtResource("1_a3d8c")
+region = Rect2(0, 0, 34, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htcer"]
+atlas = ExtResource("2_xpcdj")
+region = Rect2(0, 0, 34, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74mp2"]
+atlas = ExtResource("4_0u5uq")
+region = Rect2(0, 0, 34, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oikmp"]
+atlas = ExtResource("5_jlvik")
+region = Rect2(0, 0, 34, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06tpx"]
+atlas = ExtResource("6_gk6dx")
+region = Rect2(0, 0, 34, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7g0yx"]
+atlas = ExtResource("7_jhyir")
+region = Rect2(0, 0, 34, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dd0ac"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtuoh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htcer")
+}],
+"loop": true,
+"name": &"default",
+"speed": 19.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74mp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oikmp")
+}],
+"loop": true,
+"name": &"left",
+"speed": 19.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06tpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7g0yx")
+}],
+"loop": true,
+"name": &"right",
+"speed": 19.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0u5uq"]
+radius = 3.0
+height = 26.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 17
+script = ExtResource("1_xpcdj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_dd0ac")
+animation = &"right"
+autoplay = "default"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_0u5uq")
+
+[node name="ShootTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_0u5uq")
+
+[node name="ShootMarker" type="Marker2D" parent="."]
+position = Vector2(10, 1)
+
+[node name="SmokeMarker" type="Marker2D" parent="."]
+position = Vector2(-6, 1)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-13, -9, 27, 17)
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

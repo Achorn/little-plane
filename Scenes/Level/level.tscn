@@ -1,0 +1,91 @@
+[gd_scene load_steps=11 format=3 uid="uid://byymj48nychqc"]
+
+[ext_resource type="Script" uid="uid://b60iwmfe8xlvu" path="res://Scenes/Level/level.gd" id="1_7i4w6"]
+[ext_resource type="Texture2D" uid="uid://dblu0ga63xcde" path="res://Assets/Nature Landscapes Free Pixel Art/nature_5/1.png" id="1_x701m"]
+[ext_resource type="Texture2D" uid="uid://dxreiey5jicjn" path="res://Assets/Nature Landscapes Free Pixel Art/nature_5/2.png" id="2_7i4w6"]
+[ext_resource type="PackedScene" uid="uid://ctfs76okpv3s0" path="res://Scenes/ParalaxBackground/paralax_background.tscn" id="2_43gce"]
+[ext_resource type="Texture2D" uid="uid://dbgh5d2uq6icn" path="res://Assets/Nature Landscapes Free Pixel Art/nature_5/3.png" id="3_q8n36"]
+[ext_resource type="Texture2D" uid="uid://c3vfkh54qy6kl" path="res://Assets/Nature Landscapes Free Pixel Art/nature_5/4.png" id="4_362x8"]
+[ext_resource type="PackedScene" uid="uid://d14ih7gmpverl" path="res://Scenes/Player/player.tscn" id="7_q8n36"]
+[ext_resource type="PackedScene" uid="uid://daqbsq06hvcnu" path="res://Scenes/Target/target.tscn" id="9_6rsi7"]
+[ext_resource type="PackedScene" uid="uid://b5jhwjo4l0bqg" path="res://Scenes/ObjectMaker/object_maker.tscn" id="9_43gce"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_43gce"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_7i4w6")
+
+[node name="ParalaxBackground" parent="." instance=ExtResource("2_43gce")]
+
+[node name="Background" type="Node2D" parent="."]
+visible = false
+
+[node name="Sky" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(576, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Sky"]
+texture = ExtResource("1_x701m")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Clouds"]
+texture = ExtResource("2_7i4w6")
+centered = false
+
+[node name="Background" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Background"]
+texture = ExtResource("3_q8n36")
+centered = false
+
+[node name="Foreground" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Foreground"]
+texture = ExtResource("4_362x8")
+centered = false
+
+[node name="ObjectMaker" parent="." instance=ExtResource("9_43gce")]
+
+[node name="Player" parent="." instance=ExtResource("7_q8n36")]
+position = Vector2(-106, 225)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 1673
+limit_bottom = 324
+
+[node name="Ground" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(0, 297)
+shape = SubResource("WorldBoundaryShape2D_43gce")
+
+[node name="Targets" type="Node2D" parent="."]
+
+[node name="Target" parent="Targets" instance=ExtResource("9_6rsi7")]
+position = Vector2(1364, 79)
+
+[node name="Target2" parent="Targets" instance=ExtResource("9_6rsi7")]
+position = Vector2(492, 181)
+
+[node name="Target3" parent="Targets" instance=ExtResource("9_6rsi7")]
+position = Vector2(849, 229)
+
+[node name="Target4" parent="Targets" instance=ExtResource("9_6rsi7")]
+position = Vector2(680, 66)
+
+[node name="Target5" parent="Targets" instance=ExtResource("9_6rsi7")]
+position = Vector2(1100, 164)
+
+[connection signal="body_entered" from="Ground" to="." method="_on_ground_body_entered"]
